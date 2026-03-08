@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Box</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Message</h2>
+<p class="small">200 characters max</p>
+
+<textarea id="message" maxlength="200" placeholder="Type your message here..."></textarea>
+<div class="one">
+<p id="count" class="count">0/200 characters </p>
+<p id="count1">(200 remaining)</p>
+</div>
+</div>
+
+<script>
+
+var message = document.getElementById("message")
+var count = document.getElementById("count")
+var count1 = document.getElementById("count1")
+
+message.addEventListener("input", function(){
+
+let typed = message.value.length
+let remaining = 200 - typed
+
+count.textContent = typed + "/200 characters "
+count1.textContent=  remaining + "  remaining"
+})
+
+</script>
+
+</body>
+</html>
